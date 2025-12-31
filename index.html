@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 | MD ELIAS AHMAD</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Montserrat:wght@200;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020205;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            cursor: crosshair;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* NEW YEAR GREETING */
+        .greeting {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 400;
+            letter-spacing: 12px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ffd700; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px #ffd700; }
+        }
+
+        .developer-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffd700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .uni-info {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            opacity: 0.7;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .year-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(5rem, 18vw, 13rem);
+            font-weight: 900;
+            line-height: 0.8;
+            background: linear-gradient(to bottom, #ffffff 20%, #ffd700 60%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        /* Professional Links */
+        .social-container {
+            position: relative;
+            z-index: 20;
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            pointer-events: auto;
+        }
+
+        .social-btn {
+            padding: 12px 30px;
+            border-radius: 2px;
+            text-decoration: none;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn:hover {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 30px;
+            z-index: 10;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            width: 100%;
+        }
+
+        .copy-text {
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            opacity: 0.5;
+            margin-top: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @media (max-width: 600px) {
+            .social-container { flex-direction: column; gap: 10px; }
+            .greeting { letter-spacing: 5px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="hero">
+        <div class="greeting">HAPPY NEW YEAR</div>
+        <div class="developer-tag">MD ELIAS AHMAD</div>
+        <div class="uni-info">CSE 19 • BAUST</div>
+        <div class="year-display">2026</div>
+        
+        <div class="social-container">
+            <a href="https://www.facebook.com/share/16eu54YvU6/" target="_blank" class="social-btn">Facebook Connect</a>
+            <a href="https://wa.me/8801703125674" target="_blank" class="social-btn">WhatsApp Dev</a>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-family: 'Orbitron'; font-size: 0.7rem; color: #ffd700; letter-spacing: 2px;">AUTHOR: MD ELIAS AHMAD</div>
+        <div class="copy-text">COPYRIGHT &copy; 2026 | ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 14,
+                    y: (Math.random() - 0.5) * 14
+                };
+                this.alpha = 1;
+                this.friction = 0.95;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += 0.15;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#FFD700', '#FFFFFF', '#00FFDD', '#FF0077', '#ADFF2F'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 80; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(2, 2, 5, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, i) => {
+                if (p.alpha > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousedown', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        setInterval(() => {
+            createFirework(Math.random() * canvas.width, Math.random() * (canvas.height * 0.5));
+        }, 1000);
+
+        animate();
+    </script>
+</body>
+</html>
